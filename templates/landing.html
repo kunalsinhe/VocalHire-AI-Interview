@@ -1,0 +1,112 @@
+{% extends 'base.html' %}
+{% load static %}
+{% comment %} {% extends 'base.html' %}
+{% load static %}
+{% block extra_css %}
+    <link rel="stylesheet" href="{% static 'css/landing.css' %}">
+{% endblock %}
+{% block content %}
+    <h1>Welcome to VocalHire</h1>
+    <p>The best place to practice your interview skills with a realistic AI.</p>
+    <a href="{% url 'signup' %}"><button>Get Started</button></a>
+{% endblock %} {% endcomment %}
+
+
+
+
+
+
+
+
+
+{% block extra_css %}
+    <link rel="stylesheet" href="{% static 'css/landing.css' %}">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+{% endblock %}
+
+{% block content %}
+    <!-- Hero Section -->
+    <header class="hero">
+        <div class="hero-content">
+            <h1 class="animate-fade-in-down">Welcome to VocalHire</h1>
+            <p class="animate-fade-in-up delay-1">The best place to practice your interview skills with a realistic AI.</p>
+            <a href="{% url 'signup' %}" class="animate-fade-in-up delay-2"><button class="cta-button">Get Started for Free</button></a>
+        </div>
+        <div class="animated-bg"></div>
+    </header>
+
+    <!-- Features Section -->
+    <section class="features reveal">
+        <h2 class="section-title">Why VocalHire is Your Secret Weapon</h2>
+        <div class="features-grid">
+            <div class="card feature-card">
+                <div class="card-icon"><i class="fas fa-rocket"></i></div>
+                <h3>Realistic AI Interviews</h3>
+                <p>Experience interviews that feel authentic, tailored to your desired role and industry, available 24/7.</p>
+            </div>
+            <div class="card feature-card">
+                <div class="card-icon"><i class="fas fa-chart-line"></i></div>
+                <h3>Instant, Actionable Feedback</h3>
+                <p>Receive detailed reports on your performance, from pacing and filler words to using the STAR method effectively.</p>
+            </div>
+            <div class="card feature-card">
+                <div class="card-icon"><i class="fas fa-award"></i></div>
+                <h3>Track Your Progress</h3>
+                <p>Monitor your improvement over time with our intuitive dashboard and see your confidence grow with every session.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- How It Works Section -->
+    <section class="how-it-works reveal">
+        <h2 class="section-title">Get Hired in 3 Easy Steps</h2>
+        <div class="steps-container">
+            <div class="step">
+                <div class="step-number">1</div>
+                <h4>Sign Up</h4>
+                <p>Create your free account in under a minute. No credit card required.</p>
+            </div>
+            <div class="step-arrow">→</div>
+            <div class="step">
+                <div class="step-number">2</div>
+                <h4>Practice an Interview</h4>
+                <p>Choose your industry and start a mock interview whenever you're ready.</p>
+            </div>
+            <div class="step-arrow">→</div>
+            <div class="step">
+                <div class="step-number">3</div>
+                <h4>Get Instant Feedback</h4>
+                <p>Review your results immediately and pinpoint areas for improvement.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Final CTA Section -->
+    <section class="final-cta reveal">
+        <h2>Ready to Ace Your Next Interview?</h2>
+        <p>Join thousands of users who have landed their dream jobs with VocalHire.</p>
+        <a href="{% url 'signup' %}"><button class="cta-button large">Start Practicing Now</button></a>
+    </section>
+
+<script>
+    // Scroll reveal animation
+    const reveal = () => {
+        const reveals = document.querySelectorAll('.reveal');
+        for (let i = 0; i < reveals.length; i++) {
+            const windowHeight = window.innerHeight;
+            const elementTop = reveals[i].getBoundingClientRect().top;
+            const elementVisible = 150; // Distance from top to trigger animation
+
+            if (elementTop < windowHeight - elementVisible) {
+                reveals[i].classList.add('visible');
+            } else {
+                reveals[i].classList.remove('visible');
+            }
+        }
+    };
+
+    window.addEventListener('scroll', reveal);
+    reveal(); // Initial check
+</script>
+
+{% endblock %}

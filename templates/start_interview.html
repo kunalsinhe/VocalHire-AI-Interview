@@ -1,0 +1,39 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block extra_css %}
+    <link rel="stylesheet" href="{% static 'css/interview.css' %}">
+{% endblock %}
+
+{% block content %}
+<div class="interview-wrapper">
+    
+    <div id="session-data" data-session-id="{{ session_id }}" data-duration="{{ duration }}"></div>
+
+    <div class="interview-container">
+        <div class="avatar-container">
+            <div id="timer"></div>
+            
+            <img src="{% static 'images/avatar-idle.png' %}" alt="AI Interviewer" id="avatar-img">
+            <div id="status-indicator">Press the button to start speaking</div>
+            <div id="transcript-container"></div>
+        </div>
+
+        <div class="user-video-container">
+            <video id="user-video" autoplay muted playsinline></video>
+        </div>
+    </div>
+    
+    <div class="controls-container">
+        <button id="record-btn" class="btn">
+            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24"><path fill="currentColor" d="M12 14c1.66 0 3-1.34 3-3V5c0-1.66-1.34-3-3-3S9 3.34 9 5v6c0 1.66 1.34 3 3 3z"/><path fill="currentColor" d="M17 11h-1c0 2.76-2.24 5-5 5s-5-2.24-5-5H5c0 3.53 2.61 6.43 6 6.92V21h2v-3.08c3.39-.49 6-3.39 6-6.92z"/></svg>
+            <span>Start Speaking</span>
+        </button>
+        <button id="end-btn" class="btn btn-danger">End Interview</button>
+    </div>
+
+</div>
+{% endblock %}
+{% block extra_js %}
+    <script src="{% static 'js/interview.js' %}"></script>
+{% endblock %}

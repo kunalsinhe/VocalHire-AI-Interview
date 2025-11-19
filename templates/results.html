@@ -1,0 +1,56 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block extra_css %}
+    <link rel="stylesheet" href="{% static 'css/results.css' %}">
+{% endblock %}
+
+{% block content %}
+<div class="results-container">
+    <div class="results-header">
+        <h1>Interview Analysis</h1>
+        <p>Results for your {{ session.get_interview_type_display }} interview for the {{ session.job_role }} role.</p>
+    </div>
+
+    <div class="score-card">
+        <h2>Overall Score</h2>
+        <div class="score-circle">{{ session.score }}/100</div>
+    </div>
+
+    <div class="feedback-grid">
+        <div class="feedback-card">
+            <h3>✅ Strengths</h3>
+            <p>{{ session.strengths|linebreaksbr }}</p>
+        </div>
+        <div class="feedback-card">
+            <h3>⚠️ Weaknesses</h3>
+            <p>{{ session.weaknesses|linebreaksbr }}</p>
+        </div>
+        <div class="feedback-card">
+            <h3>🧠 Topic Knowledge</h3>
+            <p>{{ session.topic_knowledge|linebreaksbr }}</p>
+        </div>
+        <div class="feedback-card">
+            <h3>😎 Confidence</h3>
+            <p>{{ session.confidence|linebreaksbr }}</p>
+        </div>
+        <div class="feedback-card">
+            <h3>🗣️ Grammar & Communication</h3>
+            <p>{{ session.grammar_communication|linebreaksbr }}</p>
+        </div>
+        <div class="feedback-card">
+            <h3>💡 Suggestions for Improvement</h3>
+            <p>{{ session.suggestions|linebreaksbr }}</p>
+        </div>
+    </div>
+
+    <div class="verdict-card">
+        <h3>Final Verdict</h3>
+        <p>{{ session.final_verdict }}</p>
+    </div>
+
+    <div class="results-footer">
+        <a href="{% url 'home' %}" class="btn">Practice Again</a>
+    </div>
+</div>
+{% endblock %}

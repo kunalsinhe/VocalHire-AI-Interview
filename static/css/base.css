@@ -1,0 +1,107 @@
+/* static/css/base.css */
+
+/* --- Variables and Global Styles --- */
+:root {
+    --primary-color: #4A90E2;
+    --primary-hover: #357ABD;
+    --background-color: #f4f7f6;
+    --card-background: #ffffff;
+    --text-color: #333;
+    --light-gray: #e0e0e0;
+    --box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+}
+
+body {
+    /* CHANGED: Added 'Poppins' to the front of the font stack */
+    font-family: 'Poppins', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    margin: 0;
+    background-color: var(--background-color);
+    color: var(--text-color);
+    line-height: 1.6;
+}
+
+
+nav .logo {
+    display: flex;
+    align-items: center;
+    gap: 8px; 
+    /* CHANGED: Adjusted font-weight for the new font */
+    font-weight: 600; 
+    font-size: 1.5rem;
+    color: var(--primary-color);
+    text-decoration: none;
+}
+
+
+/* --- Navigation Bar --- */
+nav {
+    background: var(--card-background);
+    padding: 0 2rem;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    box-shadow: 0 2px 4px rgba(0,0,0,0.05);
+    height: 65px; 
+    box-sizing: border-box;
+}
+
+.nav-center {
+    display: flex;
+    gap: 1.5rem; /* Adds space between the links */
+}
+
+nav .logo-icon {
+    width: 28px;
+    height: 28px;
+}
+
+nav a {
+    color: var(--text-color);
+    text-decoration: none;
+    margin: 0 15px;
+    font-size: 1rem;
+    transition: color 0.3s ease;
+}
+
+nav a:hover {
+    color: var(--primary-color);
+}
+
+.nav-right {
+    display: flex;
+    align-items: center;
+}
+
+/* --- Main Content Container --- */
+.container {
+    max-width: 900px;
+    margin: 2rem auto;
+    padding: 0 2rem;
+}
+
+/* --- General Button Style --- */
+.btn {
+    display: inline-block;
+    padding: 10px 20px;
+    border: none;
+    border-radius: 5px;
+    background-color: var(--primary-color);
+    color: white;
+    font-size: 1rem;
+    font-weight: bold;
+    text-decoration: none;
+    cursor: pointer;
+    transition: background-color 0.3s ease;
+    text-align: center;
+}
+
+.btn:hover {
+    background-color: var(--primary-hover);
+}
+
+/* Modified logout button style for better fit */
+.logout-btn {
+    padding: 8px 15px;
+    margin: 0;
+    line-height: 1.2;
+}
